@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Política de Privacidad - Tic Tac Dog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #f59e0b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: var(--radius);
+      color: white;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "🐾";
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.1;
+      top: -20px;
+      right: 20px;
+      transform: rotate(15deg);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header .app-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header .last-update {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid var(--border);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2::before {
+      content: "▸";
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    .card p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #e0e7ff 0%, #fef3c7 100%);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-weight: 500;
+    }
+
+    .highlight.no-data {
+      border-left-color: #10b981;
+      background: linear-gradient(120deg, #d1fae5 0%, #ecfdf5 100%);
+    }
+
+    /* Lists */
+    ul {
+      margin: 12px 0 12px 24px;
+      color: var(--text);
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 8px;
+    }
+
+    ul li::marker {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Contact */
+    .contact-info {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      border: 2px dashed var(--border);
+      margin-top: 10px;
+    }
+
+    .contact-info a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .contact-info a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    footer .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 25px 0;
+      border: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header {
+        padding: 30px 16px;
+      }
+      
+      header h1 {
+        font-size: 1.5rem;
+      }
+      
+      header .app-name {
+        font-size: 1.2rem;
+      }
+      
+      .card {
+        padding: 22px 18px;
+      }
+      
+      .card h2 {
+        font-size: 1.15rem;
+      }
+    }
+
+    /* Print friendly */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      header {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <header>
+      <div class="app-name">🐶 Tic Tac Dog</div>
+      <h1>Política de Privacidad</h1>
+      <p class="last-update">📅 Última actualización: 29/04/2026</p>
+    </header>
+
+    <!-- Intro -->
+    <div class="card">
+      <p>Gracias por utilizar <strong>Tic Tac Dog</strong>.</p>
+      <p>Esta Política de Privacidad describe cómo se maneja la información en relación con el uso de nuestra aplicación móvil.</p>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="card">
+      <h2>1. Información que recopilamos</h2>
+      <div class="highlight no-data">
+        ✅ Tic Tac Dog no recopila, almacena ni comparte datos personales de los usuarios.
+      </div>
+      <p><strong>La aplicación:</strong></p>
+      <ul>
+        <li>No solicita registro de usuario</li>
+        <li>No recopila información personal (nombre, email, ubicación, etc.)</li>
+        <li>No accede a contactos, cámara, micrófono ni almacenamiento del dispositivo</li>
+        <li>No realiza seguimiento de actividad del usuario</li>
+      </ul>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="card">
+      <h2>2. Uso de la aplicación</h2>
+      <p>La aplicación es un juego local simple (estilo Tic Tac Toe) que funciona completamente en el dispositivo del usuario.</p>
+      <p>Toda la información generada (como partidas o puntajes) se mantiene únicamente en el dispositivo y no se transmite a servidores externos.</p>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="card">
+      <h2>3. Servicios de terceros</h2>
+      <div class="highlight no-data">
+        🔒 Esta aplicación no utiliza servicios de terceros que recopilen información personal.
+      </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="card">
+      <h2>4. Seguridad</h2>
+      <p>Dado que no recopilamos datos personales, no almacenamos ni procesamos información sensible de los usuarios.</p>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="card">
+      <h2>5. Privacidad de menores</h2>
+      <p>La aplicación está destinada a todo público y no recopila información personal de menores ni de ningún usuario.</p>
+    </div>
+
+    <!-- Section 6 -->
+    <div class="card">
+      <h2>6. Cambios en esta política</h2>
+      <p>Podemos actualizar esta Política de Privacidad ocasionalmente. Cualquier cambio será publicado en esta misma página.</p>
+    </div>
+
+    <!-- Section 7 - Contact -->
+    <div class="card">
+      <h2>7. Contacto</h2>
+      <p>Si tenés alguna consulta sobre esta Política de Privacidad, podés contactarnos en:</p>
+      <div class="contact-info">
+        <strong>📧 Email:</strong><br>
+        <a href="mailto:eardenghi@gmail.com">eardenghi@gmail.com</a>
+      </div>
+    </div>
+
+    <!-- Acceptance Notice -->
+    <div class="card" style="background: linear-gradient(135deg, #f0f9ff, #fefce8); border-left: 4px solid var(--secondary);">
+      <p style="margin: 0; text-align: center; font-weight: 500;">
+        Al utilizar la aplicación, aceptás esta Política de Privacidad. 🐾
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Tic Tac Dog. Todos los derechos reservados.</p>
+      <span class="badge">🔒 100% Privado • Sin recolección de datos</span>
+    </footer>
+
+  </div>
+</body>
+</html>
